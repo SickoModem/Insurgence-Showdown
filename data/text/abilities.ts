@@ -727,6 +727,12 @@ regiforcemoltenfoundry: {
 		desc: "This Pokemon's Normal-type moves become Electric-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
 		shortDesc: "This Pokemon's Normal-type moves become Electric type and have 1.2x power.",
 	},
+        carbonize: {
+	name: "Carbonize",
+	desc: "This Pokemon's Normal-type moves become Steel-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+	shortDesc: "This Pokemon's Normal-type moves become Steel type and have 1.2x power.",
+
+        },
 	glitch: {
 		name: "Glitch",
 		shortDesc: "Pokemon making contact with this Pokemon faint.",
