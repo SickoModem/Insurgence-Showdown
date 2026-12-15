@@ -51,7 +51,7 @@ export const Items: {[itemid: string]: ItemData} = {
         tatsugirinite: {
 	name: "Tatsugirinite",
 	spritenum: 513,
-	megaStone: "Tatsugiri-Curly-Mega",
+	megaStone: "Tatsugiri-Mega",
 	megaEvolves: "Tatsugiri",
 	itemUser: ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
 	onTakeItem(item, source) {
