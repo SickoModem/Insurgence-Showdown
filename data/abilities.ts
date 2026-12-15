@@ -1957,46 +1957,44 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 		num: 138,
 	},
 	flashfire: {
-		onTryHit(target, source, move) {
-			if (target !== source && move.type === 'Fire') {
-				move.accuracy = true;
-				if (!target.addVolatile('flashfire')) {
-					this.add('-immune', target, '[from] ability: Flash Fire');
-				}
-				return null;
+	onTryHit(target, source, move) {
+		if (target !== source && move.type === 'Fire') {
+			move.accuracy = true;
+			if (!target.addVolatile('flashfire')) {
+				this.add('-immune', target, '[from] ability: Flash Fire');
+			}
+			return null;
+		}
+	},
+	condition: {
+		noCopy: true, // doesn't get copied by Baton Pass
+		onStart(target) {
+			this.add('-start', target, 'ability: Flash Fire');
+		},
+		onModifyAtkPriority: 5,
+		onModifyAtk(atk, attacker, defender, move) {
+			if (move.type === 'Fire') {
+				this.debug('Flash Fire boost');
+				return this.chainModify(1.5);
 			}
 		},
-		onEnd(pokemon) {
-			pokemon.removeVolatile('flashfire');
+		onModifySpAPriority: 5,
+		onModifySpA(atk, attacker, defender, move) {
+			if (move.type === 'Fire') {
+				this.debug('Flash Fire boost');
+				return this.chainModify(1.5);
+			}
 		},
-		condition: {
-			noCopy: true, // doesn't get copied by Baton Pass
-			onStart(target) {
-				this.add('-start', target, 'ability: Flash Fire');
-			},
-			onModifyAtkPriority: 5,
-			onModifyAtk(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && attacker.hasAbility('flashfire')) {
-					this.debug('Flash Fire boost');
-					return this.chainModify(1.5);
-				}
-			},
-			onModifySpAPriority: 5,
-			onModifySpA(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && attacker.hasAbility('flashfire')) {
-					this.debug('Flash Fire boost');
-					return this.chainModify(1.5);
-				}
-			},
-			onEnd(target) {
-				this.add('-end', target, 'ability: Flash Fire', '[silent]');
-			},
+		onEnd(target) {
+			this.add('-end', target, 'ability: Flash Fire', '[silent]');
 		},
-		flags: {breakable: 1},
-		name: "Flash Fire",
-		rating: 3.5,
-		num: 18,
 	},
+	flags: { breakable: 1 },
+	name: "Flash Fire",
+	rating: 3.5,
+	num: 18,
+
+        },
 	flowergift: {
 		onStart(pokemon) {
 			this.singleEvent('WeatherChange', this.effect, this.effectState, pokemon);
@@ -6549,16 +6547,19 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 		num: 100,
 	},
 	stalwart: {
-		onModifyMovePriority: 1,
-		onModifyMove(move) {
-			// most of the implementation is in Battle#getTarget
-			move.tracksTarget = move.target !== 'scripted';
-		},
-		flags: {},
-		name: "Stalwart",
-		rating: 0,
-		num: 242,
+	onModifyMovePriority: 1,
+	onModifyMove(move) {
+		// ignores redirection (Follow Me, Lightning Rod, etc.), implemented in Battle#getTarget
+		move.tracksTarget = move.target !== 'scripted';
+		// ignores substitutes
+		move.flags = { ...move.flags, bypasssub: 1 };
 	},
+	flags: {},
+	name: "Stalwart",
+	rating: 1,
+	num: 242,
+
+        },
 	stamina: {
 		onDamagingHit(damage, target, source, effect) {
 			this.boost({def: 1});
@@ -7271,7 +7272,7 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
 			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
-				return this.chainModify(1.75);
+				return this.chainModify(2);
 			}
 		},
 		flags: {},
