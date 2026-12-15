@@ -48,6 +48,21 @@ export const Items: {[itemid: string]: ItemData} = {
 	isNonstandard: "Past",
         
         },
+        tatsugirinite: {
+	name: "Tatsugirinite",
+	spritenum: 513,
+	megaStone: "Tatsugiri-Curly-Mega",
+	megaEvolves: "Tatsugiri",
+	itemUser: ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
+	onTakeItem(item, source) {
+		if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+		return true;
+	},
+	num: 2649,
+	gen: 9,
+	isNonstandard: "Future",
+
+        },
 	absolite: {
 		name: "Absolite",
 		spritenum: 576,

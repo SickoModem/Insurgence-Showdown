@@ -569,6 +569,16 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 		rating: 1,
 		num: 4,
 	},
+        specialorder: {
+		isNonstandard: "Future",
+		onStart(pokemon) {
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Special Order",
+		rating: 4,
+		num: 320,
+	},
 	battlebond: {
 		onSourceAfterFaint(length, target, source, effect) {
 			if (effect?.effectType !== 'Move') return;
