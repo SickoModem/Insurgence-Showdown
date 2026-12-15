@@ -2384,8 +2384,8 @@ regiforcemoltenfoundry: {
 	},
 	toxicboost: {
 		name: "Toxic Boost",
-		desc: "While this Pokemon is poisoned, the power of its physical attacks is raised by 1.75x.",
-		shortDesc: "While this Pokemon is poisoned, its physical attacks are raised by 1.75x.",
+		desc: "While this Pokemon is poisoned, the power of its physical attacks are doubled.",
+		shortDesc: "While this Pokemon is poisoned, its physical attacks are doubled.",
 	},
 	toxicchain: {
 		name: "Toxic Chain",
