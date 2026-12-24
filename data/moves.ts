@@ -15226,34 +15226,83 @@ export const Moves: {[moveid: string]: MoveData} = {
 		target: "allAdjacentFoes",
 		type: "Ground",
 		contestType: "Cool",
-	},
-	present: {
-		num: 217,
-		accuracy: 90,
-		basePower: 0,
-		category: "Physical",
-		name: "Present",
-		pp: 15,
-		priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
-		onModifyMove(move, pokemon, target) {
-			const rand = this.random(10);
-			if (rand < 2) {
-				move.heal = [1, 4];
-				move.infiltrates = true;
-			} else if (rand < 6) {
-				move.basePower = 40;
-			} else if (rand < 9) {
-				move.basePower = 80;
-			} else {
-				move.basePower = 120;
-			}
-		},
-		secondary: null,
-		target: "normal",
-		type: "Normal",
-		contestType: "Cute",
-	},
+
+	       },
+	        present: {
+                num: 217,
+                accuracy: 90,
+                basePower: 0,
+                category: "Physical",
+                name: "Present",
+                pp: 15,
+                priority: 0,
+                flags: {protect: 1, mirror: 1, metronome: 1},
+                onModifyMove(move, pokemon, target) {
+                        // Delibird: 10% chance to explode
+                        const boomRoll = this.random(100);
+                        if (pokemon.species.id === 'delibird' && boomRoll < 10) {
+                                move.basePower = 300;
+                                move.selfdestruct = 'always';
+                                move.target = 'allAdjacent';
+                                return;
+                        }
+
+                        const rand = this.random(10);
+                        if (rand < 2) {
+                                move.heal = [1, 4];
+                                move.infiltrates = true;
+                        } else if (rand < 6) {
+                                move.basePower = 60;
+                        } else if (rand < 9) {
+                                move.basePower = 80;
+                        } else {
+                                move.basePower = 120;
+                        }
+
+                        // Delibird: 10% chance to freeze (the game rolls this when it hits)
+                        if (pokemon.species.id === 'delibird' && rand >= 2) {
+                                move.secondaries = [{chance: 10, status: 'frz'}];
+                        }
+                },
+                onAfterMoveSecondarySelf(source, target, move) {
+                        if (source.species.id !== 'delibird' || move.heal || move.selfdestruct) return;
+
+                        const allyRoll = this.random(100);
+                        const enemyRoll = this.random(100);
+                        const allies = source.side.pokemon.filter(p => p.fainted);
+                        const enemies = source.side.foe.pokemon.filter(p => p.fainted);
+
+                        let side;
+                        let fainted;
+                        if (allyRoll < 10 && allies.length) { // 10% teammate
+                                side = source.side;
+                                fainted = allies;
+                        } else if (enemyRoll < 5 && enemies.length) { // 5% enemy
+                                side = source.side.foe;
+                                fainted = enemies;
+                        } else {
+                                return;
+                        }
+
+                        const revived = this.sample(fainted);
+                        side.pokemonLeft++;
+                        revived.fainted = false;
+                        revived.faintQueued = false;
+                        revived.subFainted = false;
+                        revived.status = '';
+                        revived.hp = 1; // needed so sethp works
+                        revived.sethp(revived.maxhp / 2);
+                        this.add('-heal', revived, revived.getHealth, '[from] move: Present');
+
+                        if (revived.position < side.active.length) {
+                                this.queue.addChoice({choice: 'instaswitch', pokemon: revived, target: revived});
+                        }
+                },
+                secondary: null,
+                target: "normal",
+                type: "Ice",
+                contestType: "Cute",
+        },
 	prismaticlaser: {
 		num: 711,
 		accuracy: 100,
