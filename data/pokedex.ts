@@ -6594,7 +6594,7 @@ snowbromega: {
 		num: 225,
 		name: "Delibird",
 		types: ["Ice", "Flying"],
-		baseStats: {hp: 56, atk: 114, def: 80, spa: 124, spd: 60, spe: 96},
+		baseStats: {hp: 56, atk: 114, def: 80, spa: 124, spd: 60, spe: 86},
 		abilities: {0: "Limber", 1: "Hustle", H: "Battle Bond"},
 		heightm: 0.9,
 		weightkg: 16,
