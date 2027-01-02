@@ -24414,7 +24414,7 @@ revavroomsegin: {
                 heightm: 3.2,
                 weightkg: 92,
                 color: "Red",
-                prevo: "Larvesta",
+                prevo: "Larvesta-Delta",
                 evoType: "other",
                 evocondition: "Larvesta learns a psychic move and level-up",
                 eggGroups: ["Bug"],

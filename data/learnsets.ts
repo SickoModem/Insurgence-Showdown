@@ -117596,7 +117596,7 @@ revavroomsegin: {
                         crunch: ["9M"],
                         psychicfangs: ["9M"],
                         honeclaws: ["9M"],
-                        commeuppance: ["9M"],
+                        comeuppance: ["9M"],
                         suckerpunch: ["9M"],
                         throatchop: ["9M"],
                         punishment: ["9M"],
